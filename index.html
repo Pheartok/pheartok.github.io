@@ -262,3 +262,180 @@
     }
 
     /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 50px 20px 60px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .footer-links {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+      .hero {
+        padding-top: 165px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="embers"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#top" class="brand-text">EMBERSMITH STUDIOS</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="https://apps.embersmithstudios.com">Apps</a>
+        <a href="https://podcasts.embersmithstudios.com">Podcast</a>
+        <a href="https://blogs.embersmithstudios.com">Blog &amp; Stories</a>
+        <a href="#about">About</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <h1>Forged Independent. Built to Last.</h1>
+    <p class="hero-subtitle">Software tools, tech-and-economics commentary, and dark fiction from Embersmith Studios.</p>
+    <p class="hero-tagline">Local-first craft, direct creator work, and no corporate bloat.</p>
+
+    <div class="hero-actions">
+      <a href="https://apps.embersmithstudios.com" class="btn btn-primary">Explore Apps</a>
+      <a href="https://podcasts.embersmithstudios.com" class="btn btn-ghost">Listen to Podcast</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="reveal">
+      <div class="section-header">
+        <h2>Studio Hub</h2>
+        <p>Jump straight into the software workbench, podcast episodes, or blog and story dispatches.</p>
+      </div>
+
+      <div class="hub-grid">
+        <!-- Apps -->
+        <article id="apps" class="hub-card">
+          <div>
+            <span class="hub-tag">Software</span>
+            <h3>Apps &amp; Tools</h3>
+            <p>Local-first desktop and web utilities designed for speed, privacy, and practical workflows.</p>
+            <div class="hub-links">
+              <a href="https://apps.embersmithstudios.com/firelight-chronicle/">Firelight Chronicle &rarr;</a>
+              <a href="https://apps.embersmithstudios.com/hearthguard/">HearthGuard AI &rarr;</a>
+            </div>
+          </div>
+          <a href="https://apps.embersmithstudios.com" class="card-cta">Visit Apps Hub</a>
+        </article>
+
+        <!-- Podcast -->
+        <article id="podcast" class="hub-card">
+          <div>
+            <span class="hub-tag">Audio</span>
+            <h3>Warp and Wire: Worlds and Wonders</h3>
+            <p>Exploring the intersection of technology and economics—how tools, markets, and systems shape the real world.</p>
+            <div class="hub-links">
+              <a href="https://podcasts.embersmithstudios.com">Episodes &amp; Show Notes &rarr;</a>
+            </div>
+          </div>
+          <a href="https://podcasts.embersmithstudios.com" class="card-cta">Visit Podcast Hub</a>
+        </article>
+
+        <!-- Blog & Stories -->
+        <article id="stories" class="hub-card">
+          <div>
+            <span class="hub-tag">Fiction &amp; Notes</span>
+            <h3>Blog &amp; Stories</h3>
+            <p>Dark historical fiction from <em>Tales from the Beyond</em>, dev logs, and behind-the-scenes studio dispatches.</p>
+            <div class="hub-links">
+              <a href="https://blogs.embersmithstudios.com">Read Latest Posts &amp; Stories &rarr;</a>
+            </div>
+          </div>
+          <a href="https://blogs.embersmithstudios.com" class="card-cta">Visit Blog Hub</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="info-box">
+        <h2>About Embersmith Studios</h2>
+        <p>
+          Embersmith Studios is an independent studio focused on local-first software, thoughtful audio commentary on technology and economics, and narrative fiction. Every project is built to stay lightweight, useful, and in your hands.
+        </p>
+      </div>
+    </section>
+
+    <section id="support" class="reveal">
+      <div class="info-box">
+        <h2>Support &amp; Inquiries</h2>
+        <p>
+          Questions, feedback, or support requests? Reach out directly at
+          <a href="mailto:support@embersmithstudios.com" style="font-weight: 700;">support@embersmithstudios.com</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://apps.embersmithstudios.com">Apps</a>
+      <a href="https://podcasts.embersmithstudios.com">Podcast</a>
+      <a href="https://blogs.embersmithstudios.com">Blog &amp; Stories</a>
+      <a href="mailto:support@embersmithstudios.com">Contact</a>
+    </div>
+    <div>&copy; 2026 Embersmith Studios. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const onScrollReveal = () => {
+      document.querySelectorAll(".reveal").forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          el.classList.add("visible");
+        }
+      });
+    };
+    window.addEventListener("scroll", onScrollReveal);
+    window.addEventListener("load", onScrollReveal);
+
+    function createEmbers() {
+      const container = document.querySelector(".embers");
+      if (!container) return;
+      for (let i = 0; i < 40; i++) {
+        const ember = document.createElement("div");
+        ember.className = "ember";
+        ember.style.left = Math.random() * 100 + "vw";
+        ember.style.bottom = "-10px";
+        ember.style.animationDuration = (5 + Math.random() * 10) + "s";
+        ember.style.animationDelay = (Math.random() * 5) + "s";
+        container.appendChild(ember);
+      }
+    }
+    window.addEventListener("load", createEmbers);
+  </script>
+</body>
+</html>
